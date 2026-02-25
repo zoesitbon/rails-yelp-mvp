@@ -1,0 +1,13 @@
+<h1 class="text-primary ml-10">Restaurants</h1>
+
+<% @restaurants.each do |restaurant| %>
+  <div class="container">
+    <div class="card text-center col-lg-4 mb-3 p-3 shadow">
+    <h2 class="card-title mb-2 text-break"><%= link_to restaurant.name, restaurant_path(restaurant) %></h2>
+    <p class="card-text small mb-1 text-break">Address: <%= restaurant.address %></p>
+    <p class="card-text small mb-1 text-break">Phone Number : <%= restaurant.phone_number %></p>
+    <p class="card-text small mb-1 text-break">Category: <%= restaurant.category %></p>
+    </div>
+  </div>
+  <% end %>
+<%= link_to "Add a new restaurant", new_restaurant_path, class: "btn btn-primary"%>
